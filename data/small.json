@@ -3,10 +3,10 @@
     "name": "stock-pick-01",
     "capacity": 200,
     "items": [
-      {"id": 0, "weight": 30, "value": 40},
-      {"id": 1, "weight": 100, "value": 170},
-      {"id": 2, "weight": 75, "value": 650},
-      {"id": 3, "weight": 80, "value": 110}
+      {"id": 0, "weight": 30, "value": 20},
+      {"id": 1, "weight": 100, "value": 40},
+      {"id": 2, "weight": 75, "value": 30},
+      {"id": 3, "weight": 80, "value": 35}
     ]
   },
   {
