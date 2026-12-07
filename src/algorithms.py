@@ -25,3 +25,26 @@ def greedy_ratio(items, capacity):
             used += it["weight"]
     return sorted(chosen)
 
+
+def dynamic_programming(items, capacity):
+    n = len(items)
+    best = np.zeros(capacity + 1, dtype=np.int64) #starts with row 0
+    taken = np.zeros((n, capacity + 1), dtype=bool)
+
+    for i, it in enumerate(items): #iterate trough items
+        w, v = it["weight"], it["value"]
+        if w > capacity: #above budget
+            continue
+        take = best[: capacity + 1 - w] + v     # value if item i is taken: best[i-1][c-w] + v
+        skip = best[w:]                         # value if item i is skipped: best[i-1][c]
+        better = take > skip                    # choose the larger
+        taken[i, w:] = better
+        best[w:] = np.where(better, take, skip) # (take is a copy, so using old values is safe)
+
+    # the answer is best[capacity]; walk back through the table to find the items
+    chosen, c = [], capacity
+    for i in range(n - 1, -1, -1):
+        if taken[i, c]:
+            chosen.append(items[i]["id"])
+            c -= items[i]["weight"]
+    return sorted(chosen)
